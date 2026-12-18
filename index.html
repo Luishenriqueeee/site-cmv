@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clube Matense de Voleibol</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="512x512" href="img/icon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#7B1E2B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--b:#7B1E2B;--bd:#5A1420;--rose:light-dark(#F7EBED,#2A181C);--bg:light-dark(#ffffff,#141012);--ink:light-dark(#2B2B2E,#F1EAEB);--soft:light-dark(#6a6468,#b9adb0);--card:light-dark(#ffffff,#1E1719);--line:light-dark(#eadfe1,#3a2a2e);--gold:#E8B12A}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:88px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.05;letter-spacing:.01em;margin:0}
+a{color:inherit}img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--b);color:#fff;border:0;border-radius:999px;padding:13px 22px;font:700 14px Montserrat,sans-serif;text-decoration:none;cursor:pointer;min-height:44px;transition:background .2s,transform .2s}
+.btn:hover{background:var(--bd);transform:translateY(-1px)}.btn.w{background:#fff;color:var(--b)}.btn.w:hover{background:var(--rose)}.btn.g{background:transparent;color:inherit;border:2px solid currentColor}
+.tag{display:inline-flex;align-items:center;gap:8px;font:700 12px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.tag::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--gold)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.view{display:none}.view.on{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header.top{position:sticky;top:0;z-index:50;background:var(--b);color:#fff;box-shadow:0 2px 14px rgba(0,0,0,.18)}
+.bar{display:flex;align-items:center;gap:18px;height:76px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.logo img{height:56px;width:auto}
+.logo span{font:400 18px/1 Anton,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.logo small{display:block;font:600 10px Montserrat;letter-spacing:.12em;opacity:.8;margin-top:3px}
+nav.menu{flex:1;display:flex;justify-content:center}
+nav.menu>ul{list-style:none;margin:0;padding:0;display:flex;gap:2px}
+nav.menu li{position:relative}
+nav.menu a.it,nav.menu button.it{display:flex;align-items:center;gap:5px;color:#fff;text-decoration:none;font:700 12px Montserrat;letter-spacing:.03em;padding:10px 9px;white-space:nowrap;border-radius:8px;background:none;border:0;cursor:pointer;position:relative}
+nav.menu .it::after{content:"";position:absolute;left:11px;right:11px;bottom:4px;height:2px;background:var(--gold);transform:scaleX(0);transition:transform .2s}
+nav.menu li:hover>.it::after,nav.menu .it.cur::after{transform:scaleX(1)}
+nav.menu li:hover>.it{color:#ffe3a3}
+.pv{position:absolute;top:calc(100% + 6px);left:50%;transform:translate(-50%,6px);background:#fff;color:#2B2B2E;border-radius:12px;padding:12px 14px;width:230px;font:500 13px/1.4 Montserrat;box-shadow:0 12px 30px rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:.18s}
+.pv b{display:block;color:var(--b);font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+.pv a{display:block;padding:9px 10px;border-radius:8px;text-decoration:none;font-weight:700;color:var(--b)}
+.pv a:hover{background:#F7EBED}
+nav.menu li.open>.pv{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+@media(hover:hover) and (min-width:1181px){nav.menu li.sub:hover>.pv{opacity:1;pointer-events:auto;transform:translate(-50%,0)}}
+.soc{display:flex;gap:6px;flex:none}
+.soc a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);transition:.2s}
+.soc a:hover{background:#fff;color:var(--b)}
+.soc svg{width:19px;height:19px;fill:currentColor}
+.hb{display:none;background:none;border:0;color:#fff;width:44px;height:44px;cursor:pointer}
+.hb svg{width:28px;height:28px}
+@media(max-width:1280px) and (min-width:1181px){.logo span{display:none}}
+@media(max-width:1180px){
+ .hb{display:grid;place-items:center;order:3}
+ nav.menu{position:fixed;inset:76px 0 auto 0;background:var(--bd);display:none;max-height:calc(100vh - 76px);overflow:auto}
+ nav.menu.open{display:block}
+ nav.menu>ul{flex-direction:column;padding:10px 16px 20px}
+ nav.menu a.it,nav.menu button.it{font-size:15px;padding:14px 8px;width:100%}
+ .pv{position:static;transform:none;opacity:1;pointer-events:auto;width:auto;display:none;background:rgba(255,255,255,.08);color:#fff;box-shadow:none;margin:0 0 6px}
+ .pv b{display:none}.pv a{color:#fff}.pv a:hover{background:rgba(255,255,255,.1)}
+ nav.menu li.open>.pv{display:block;transform:none}
+ .soc{margin-left:auto}
+}
+@media(max-width:420px){.soc a{width:36px;height:36px}.logo img{height:48px}}
+</style>
+<header class="top">
+ <div class="wrap bar">
+  <a class="logo" href="#inicio" aria-label="Clube Matense de Voleibol — página inicial"><img src="img/logo-cmv-horizontal.png" alt="Clube Matense de Voleibol" width="900" height="403"></a>
+  <nav class="menu" id="menu" aria-label="Menu principal">
+   <ul>
+    <li><a class="it" href="#quem-somos">QUEM SOMOS</a></li>
+    <li><a class="it" href="#patrocinios">PATROCÍNIOS</a></li>
+    <li><a class="it" href="#noticias">NOTÍCIAS</a></li>
+    <li><a class="it" href="#beneficiados">BENEFICIADOS</a></li>
+    <li><a class="it" href="#vinculos">VÍNCULOS</a></li>
+    <li><a class="it" href="#eventos">EVENTOS</a></li>
+    <li class="sub"><button class="it" aria-expanded="false">PESSOAS <svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" stroke="currentColor" stroke-width="2" fill="none"/></svg></button><div class="pv"><a href="#presidencia">Presidência</a><a href="#diretoria">Diretoria</a><a href="#comissao-tecnica">Comissão técnica</a></div></li>
+    <li><a class="it" href="#contato">CONTATO</a></li>
+   </ul>
+  </nav>
+  <div class="soc">
+   <a href="https://www.youtube.com/@ClubeMatensedeVoleibol/featured" target="_blank" rel="noopener" aria-label="YouTube do clube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+   <a href="https://www.instagram.com/clubematensedevoleibol" target="_blank" rel="noopener" aria-label="Instagram do clube"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></a>
+   <a href="https://www.tiktok.com/@clubematensedevoleibol" target="_blank" rel="noopener" aria-label="TikTok do clube"><svg viewBox="0 0 24 24"><path d="M16.6 5.8a4.3 4.3 0 0 1-1-2.8h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.3-1.6z"/></svg></a>
+   <a href="mailto:clubecmv@gmail.com" aria-label="E-mail do clube: clubecmv@gmail.com"><svg viewBox="0 0 24 24"><path d="M2 4h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2v.5l10 6.2 10-6.2V6H2zm20 2.8-10 6.2L2 8.8V18h20V8.8z"/></svg></a>
+  </div>
+  <button class="hb" id="hb" aria-label="Abrir menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+ </div>
+</header>
+
+<main id="app">
+
+<!-- ============ INÍCIO ============ -->
+<style>
+.hero{padding-top:18px}
+.hbox{position:relative;border-radius:28px;overflow:hidden;background:#3a0d16;min-height:min(78vh,700px);display:flex;flex-direction:column;justify-content:space-between;color:#fff}
+.hbox>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+.hbox::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,rgba(60,10,20,.88) 0%,rgba(90,20,32,.55) 42%,rgba(0,0,0,0) 70%),linear-gradient(0deg,rgba(60,10,20,.8),rgba(0,0,0,0) 45%)}
+.htxt{position:relative;z-index:2;padding:clamp(26px,5vw,56px);max-width:640px}
+.htxt h1{font-size:clamp(44px,7.4vw,88px);margin:14px 0 16px}
+.htxt p{font-size:17px;max-width:440px;margin:0 0 26px;opacity:.95}
+.htxt .row{display:flex;flex-wrap:wrap;gap:12px}
+.giant{position:relative;z-index:2;font:400 clamp(70px,19vw,250px)/.78 Anton,sans-serif;text-transform:uppercase;color:#fff;letter-spacing:-.01em;margin:0 0 -.06em;padding:0 clamp(10px,2vw,24px);opacity:.96;white-space:nowrap;overflow:hidden}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0 0}
+.st{background:var(--rose);border-radius:20px;padding:22px 22px 20px}
+.st strong{display:block;font:400 clamp(36px,4.4vw,54px)/1 Anton,sans-serif;color:var(--b)}
+:root[data-theme=dark] .st strong{color:#f3b9c2}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .st strong{color:#f3b9c2}}
+.st span{font-weight:600;font-size:14px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.hbox{min-height:600px}}
+.sec{padding-block:clamp(54px,8vw,96px)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.sh h2{font-size:clamp(34px,4.6vw,52px)}
+.sh p{max-width:460px;margin:0;color:var(--soft)}
+.cats{display:grid;grid-template-columns:minmax(0,.9fr) repeat(3,minmax(0,1fr));gap:16px;background:var(--rose);border-radius:28px;padding:18px}
+.cats .intro{padding:18px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.cats .intro h2{font-size:clamp(32px,3.6vw,46px)}
+.cat{position:relative;border-radius:20px;overflow:hidden;min-height:340px;color:#fff;display:flex;align-items:end;text-decoration:none}
+.cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.cat:hover img{transform:scale(1.06)}
+.cat::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(70,12,24,.92),rgba(0,0,0,0) 60%);z-index:1}
+.cat div{position:relative;z-index:2;padding:20px}
+.cat h3{font-size:30px}
+.cat p{margin:4px 0 0;font-size:14px;opacity:.92}
+.cat .ar{position:absolute;top:14px;right:14px;z-index:2;width:38px;height:38px;border-radius:50%;background:#fff;color:var(--b);display:grid;place-items:center;font-weight:800}
+@media(max-width:900px){.cats{grid-template-columns:minmax(0,1fr)}.cat{min-height:260px}}
+.dark{background:var(--b);color:#fff}
+.mission{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.mission h2{font-size:clamp(36px,5vw,62px)}
+.mission p{font-size:17px;opacity:.95}
+.mphoto{border-radius:26px;overflow:hidden;aspect-ratio:4/3}
+.mphoto img{width:100%;height:100%;object-fit:cover}
+@media(max-width:860px){.mission{grid-template-columns:minmax(0,1fr)}}
+.spband{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(24px,5vw,64px);padding:30px;background:#fff;border-radius:24px;border:1px solid var(--line)}
+.spband img{height:54px;width:auto;object-fit:contain;transition:transform .2s,filter .2s;filter:grayscale(.15)}
+.spband a:hover img{transform:scale(1.07);filter:none}
+.spband .m img{height:78px}
+.spband .neo img{height:auto;width:min(560px,80vw)}
+</style>
+<section class="view" id="v-inicio">
+ <div class="hero wrap">
+  <div class="hbox">
+   <img src="img/equipe-feminina.jpg" alt="Equipe feminina do Clube Matense de Voleibol posando na quadra">
+   <div class="htxt" data-bloco="home-chamada">
+    <span class="tag">Mata de São João · Bahia</span>
+    <h1>Vôlei para todos.</h1>
+    <p>Clube totalmente gratuito, que forma atletas e transforma vidas por meio do voleibol — dos 5 aos 40+ anos.</p>
+    <div class="row"><a class="btn w" href="#quem-somos">Conheça o clube →</a><a class="btn g" href="#noticias">Últimas notícias</a></div>
+   </div>
+   <div class="giant" aria-hidden="true">Matense</div>
+  </div>
+  <div class="stats" data-bloco="home-numeros">
+   <div class="st"><strong>+1.000</strong><span>pessoas já passaram pelo clube</span></div>
+   <div class="st"><strong>~200</strong><span>atletas atendidos hoje</span></div>
+   <div class="st"><strong>5 a 40+</strong><span>anos — sem restrição de idade</span></div>
+   <div class="st"><strong>100%</strong><span>gratuito para os atletas</span></div>
+  </div>
+ </div>
+
+ <div class="sec wrap">
+  <div class="sh"><h2>Últimas notícias</h2><a class="btn" href="#noticias">Ver todas →</a></div>
+  <div class="grid" id="homeNews"></div>
+ </div>
+
+ <div class="wrap">
+  <div class="cats">
+   <div class="intro"><h2>Tem lugar para todo mundo na quadra.</h2><a class="btn" href="#contato">Quero jogar no clube →</a></div>
+   <a class="cat" href="#noticias" data-f="Sub"><img src="img/base-saque.jpg" alt="Atleta da base segurando a bola"><span class="ar">↗</span><div><h3>Categorias sub</h3><p>Formação de atletas desde os 5 anos.</p></div></a>
+   <a class="cat" href="#noticias" data-f="Open"><img src="img/saque-11.jpg" alt="Atleta adulta se preparando para sacar"><span class="ar">↗</span><div><h3>Open</h3><p>Equipes adultas em competições estaduais e nacionais.</p></div></a>
+   <a class="cat" href="#noticias" data-f="Social"><img src="img/familia-meninas.jpg" alt="Três pequenas atletas do clube posam com o uniforme na quadra" style="object-position:50% 25%"><span class="ar">↗</span><div><h3>Vôlei social</h3><p>Esporte como lazer, saúde e convivência.</p></div></a>
+  </div>
+ </div>
+
+ <div class="sec">
+  <div class="dark" style="padding:clamp(54px,8vw,90px) 0">
+   <div class="wrap mission">
+    <div><span class="tag">Nossa missão</span><h2 style="margin:14px 0 18px">Formar atletas. Formar cidadãos.</h2><p>Temos duas vertentes que andam juntas: profissionalizar o voleibol baiano, sendo referência no Nordeste e no Brasil, e usar o esporte como ferramenta de transformação social, formando cidadãos dentro e fora da quadra. Aqui, talento e vontade de aprender são o único requisito para fazer parte da família Matense.</p><a class="btn w" href="#beneficiados">Nosso impacto →</a></div>
+    <div class="mphoto"><img src="img/comemoracao.jpg" alt="Atletas comemorando um ponto" style="object-position:50% 40%"></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="wrap" style="padding-bottom:clamp(54px,8vw,90px)">
+  <div class="sh"><h2>Patrocínio</h2><p>Quem acredita e investe no Clube Matense.</p></div>
+  <div class="spband" id="spHome"></div>
+ </div>
+</section>
+
+<!-- ============ PÁGINAS INTERNAS ============ -->
+<style>
+.ph{background:var(--b);color:#fff;padding:clamp(40px,6vw,70px) 0 clamp(36px,5vw,56px)}
+.ph h1{font-size:clamp(42px,6.4vw,76px);margin-top:12px}
+.ph p{max-width:620px;font-size:17px;opacity:.92;margin:12px 0 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.two .pic{border-radius:26px;overflow:hidden;aspect-ratio:3/2;position:sticky;top:100px}
+.two .pic img{width:100%;height:100%;object-fit:cover}
+.prose p{font-size:17px;margin:0 0 18px}
+.prose strong{color:var(--b)}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}.two .pic{position:static}}
+.mvv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.mvv div{background:var(--rose);border-radius:22px;padding:26px}
+.mvv h3{font-size:28px;color:var(--b);margin-bottom:8px}
+.mvv p{margin:0}
+.mvv small{display:block;margin-top:10px;color:var(--soft);font-size:12px}
+@media(max-width:760px){.mvv{grid-template-columns:minmax(0,1fr)}}
+.tc{margin-top:48px}.tc h2{font-size:clamp(32px,4vw,46px);margin-bottom:20px}
+.tc ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.tc li{background:var(--rose);border-radius:18px;padding:18px 20px;border-left:5px solid var(--b)}
+.tc li b{display:block;color:var(--b);font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+</style>
+<section class="view" id="v-quem-somos">
+ <div class="ph"><div class="wrap"><span class="tag">Quem somos</span><h1>Conheça o Clube Matense de Voleibol</h1></div></div>
+ <div class="sec wrap" data-bloco="pagina-quem-somos">
+  <div class="two">
+   <div class="pic"><img src="img/equipe-feminina.jpg" alt="Atletas e comissão técnica do Clube Matense de Voleibol"></div>
+   <div class="prose">
+    <p>A Associação Clube Matense de Voleibol nasceu em <strong>2022</strong>, na cidade de <strong>Mata de São João</strong>, na Bahia, do sonho de transformar vidas por meio do esporte. Desde o primeiro treino, acreditamos que o voleibol vai muito além da quadra: é disciplina, trabalho em equipe, inclusão e oportunidade.</p>
+    <p>Somos um clube <strong>totalmente gratuito</strong> — não cobramos absolutamente nada dos nossos atletas. Aqui, o talento e a vontade de aprender são o único requisito para fazer parte da família Matense.</p>
+    <p><strong>Nossa missão:</strong> formar atletas e cidadãos por meio do voleibol — profissionalizando o esporte na Bahia, como referência no Nordeste e no Brasil, e fazendo da quadra um espaço de inclusão, educação e transformação social.</p>
+    <a class="btn" href="#contato">Fale com o clube →</a>
+   </div>
+  </div>
+  <div class="mvv">
+   <div><h3>Missão</h3><p>Formar atletas e cidadãos por meio do voleibol: profissionalizar o esporte baiano, sendo referência no Nordeste e no Brasil, e fazer da quadra um espaço de inclusão, educação e transformação social.</p></div>
+   <div><h3>Visão</h3><p>Ser o clube formador de referência do Nordeste, reconhecido pelo alto rendimento e pelo impacto social que gera na comunidade.</p></div>
+   <div><h3>Valores</h3><p>Inclusão, respeito, disciplina, trabalho em equipe, cidadania e compromisso com a comunidade.</p></div>
+  </div>
+  <div data-bloco="titulos-certificacoes" class="tc" hidden></div>
+ </div>
+</section>
+
+<style>
+.master{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;background:var(--rose);border-radius:28px;padding:clamp(24px,4vw,48px)}
+.badge{display:inline-block;background:var(--gold);color:#3a1a00;font:800 12px Montserrat;letter-spacing:.1em;padding:8px 14px;border-radius:999px;margin-bottom:16px}
+.slogo{display:grid;place-items:center;background:#fff;border-radius:22px;padding:clamp(26px,5vw,56px);transition:transform .25s,box-shadow .25s;text-decoration:none}
+.slogo:hover{transform:scale(1.03);box-shadow:0 14px 34px rgba(123,30,43,.18)}
+.slogo img{width:100%;max-width:380px;height:auto}
+.master h2{font-size:clamp(34px,4.4vw,50px);margin-bottom:14px}
+.spgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.spgrid .slogo{border:1px solid var(--line);min-height:170px;padding:30px}
+.spgrid .slogo img{max-height:70px;width:auto;max-width:100%}
+.master2{margin-top:20px}.master2 .slogo{padding:clamp(20px,3vw,32px)}@media(min-width:861px){.master2 .slogo{min-height:240px}}.master2 .slogo img{max-width:100%}
+.sptext{margin-top:28px;max-width:860px}
+.sptext h3{font-size:30px;margin-bottom:10px}
+@media(max-width:860px){.master,.spgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view" id="v-patrocinios">
+ <div class="ph"><div class="wrap"><span class="tag">Patrocínios</span><h1>Quem acredita e investe no Clube Matense</h1></div></div>
+ <div class="sec wrap" data-bloco="pagina-patrocinios">
+  <div class="master">
+   <a class="slogo" href="https://alvopetro.com" target="_blank" rel="noopener" aria-label="Site da Alvopetro"><img src="img/alvopetro.png" alt="Logo Alvopetro"></a>
+   <div>
+    <span class="badge">PATROCINADOR MASTER</span>
+    <h2>Alvopetro</h2>
+    <p>A Alvopetro é a patrocinadora master do Clube Matense de Voleibol e uma parceira fundamental na nossa caminhada. Com atuação na Bahia e compromisso com o desenvolvimento das comunidades onde está presente, a empresa acredita no esporte como ferramenta de transformação social. Graças a esse apoio, centenas de crianças, jovens e adultos de Mata de São João têm acesso gratuito a treinos, competições e oportunidades dentro e fora da quadra.</p>
+   </div>
+  </div>
+  <div class="master master2">
+   <a class="slogo" href="https://www.neoenergia.com" target="_blank" rel="noopener" aria-label="Site da Neoenergia Coelba"><img src="img/neo-fazatleta-bahia.png" alt="Logos Neoenergia Coelba, FazAtleta e Governo do Estado da Bahia — Secretaria do Trabalho, Emprego, Renda e Esporte"></a>
+   <div>
+    <span class="badge">PATROCINADOR</span>
+    <h2>Neoenergia Coelba</h2>
+    <p>A Neoenergia Coelba é patrocinadora do Clube Matense de Voleibol por meio do <strong>FazAtleta</strong>, o programa de incentivo ao esporte do <strong>Governo do Estado da Bahia</strong>, previsto na Lei Estadual de Incentivo ao Esporte. Com esse mecanismo, a empresa direciona recursos para projetos esportivos baianos, e o clube transforma esse investimento em treinos, uniformes, viagens e competições para atletas de Mata de São João.</p>
+    <p>Essa parceria é fundamental para ampliarmos o nosso trabalho: fortalece a formação de atletas, leva o nome da Bahia a competições regionais e nacionais e multiplica o impacto social do voleibol na nossa comunidade.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- NOTÍCIAS -->
+<style>
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
+.nc{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;text-decoration:none;transition:box-shadow .25s,transform .25s}
+.nc:hover{box-shadow:0 16px 36px rgba(90,20,32,.16);transform:translateY(-3px)}
+.nc .im{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--rose)}
+.nc .im img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.nc:hover .im img{transform:scale(1.07)}
+.nc .im::after{content:"LER MAIS →";position:absolute;inset:auto 14px 14px auto;background:var(--b);color:#fff;font:800 12px Montserrat;letter-spacing:.06em;padding:9px 14px;border-radius:999px;opacity:0;transform:translateY(8px);transition:.25s}
+.nc:hover .im::after{opacity:1;transform:none}
+.dt{position:absolute;top:12px;left:12px;background:#fff;color:#2B2B2E;border-radius:12px;padding:6px 10px;font:800 11px/1.15 Montserrat;text-align:center;text-transform:uppercase}
+.dt b{display:block;font:400 20px/1 Anton,sans-serif;color:var(--b)}
+.nc .bd{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.nc .ct{font:700 11px Montserrat;letter-spacing:.08em;text-transform:uppercase;color:var(--b)}
+:root[data-theme=dark] .nc .ct{color:#f3b9c2}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .nc .ct{color:#f3b9c2}}
+.nc h3{font:700 18px/1.3 Montserrat;text-transform:none;letter-spacing:0}
+.nc p{margin:0;color:var(--soft);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.feat{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);background:var(--b);color:#fff;border-radius:28px;overflow:hidden;text-decoration:none;margin-bottom:26px}
+.feat .im{position:relative;min-height:380px;overflow:hidden}
+.feat .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.feat:hover .im img{transform:scale(1.05)}
+.feat .bd{padding:clamp(24px,4vw,44px);display:flex;flex-direction:column;justify-content:center;gap:14px}
+.feat h2{font-size:clamp(30px,3.6vw,44px)}
+.feat p{margin:0;opacity:.92}
+@media(max-width:820px){.feat{grid-template-columns:minmax(0,1fr)}.feat .im{min-height:260px}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.chip{text-decoration:none;border:2px solid var(--line);background:var(--card);color:inherit;border-radius:999px;padding:9px 16px;font:700 13px Montserrat;cursor:pointer;min-height:44px}
+.chip.on{background:var(--b);border-color:var(--b);color:#fff}
+.note{font-size:12.5px;color:var(--soft);margin:22px 0 0}
+.empty{padding:40px;text-align:center;color:var(--soft);border:2px dashed var(--line);border-radius:22px}
+</style>
+<section class="view" id="v-noticias">
+ <div class="ph"><div class="wrap"><span class="tag">Notícias</span><h1>Acompanhe tudo o que acontece no clube</h1></div></div>
+ <div class="sec wrap">
+  <div id="featBox"></div>
+  <div class="chips" id="chips" role="group" aria-label="Filtrar por categoria"></div>
+  <div class="grid" id="newsGrid"></div>
+ </div>
+</section>
+
+<style>
+.art{max-width:820px;margin:0 auto}
+.art .cap{border-radius:26px;overflow:hidden;aspect-ratio:16/10;margin:-40px 0 30px;position:relative;z-index:2;background:var(--rose)}
+.art .cap img{width:100%;height:100%;object-fit:cover}
+.art .prose p{white-space:pre-line}
+.meta{display:flex;flex-wrap:wrap;gap:10px 18px;font:600 14px Montserrat;opacity:.9;margin-top:14px}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:30px}
+.gal button{padding:0;border:0;border-radius:14px;overflow:hidden;aspect-ratio:1;cursor:zoom-in;background:var(--rose)}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.gal button:hover img{transform:scale(1.06)}
+@media(max-width:600px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.src{font-size:13px;color:var(--soft);border-top:1px solid var(--line);padding-top:16px;margin-top:26px}
+.lb{position:fixed;inset:0;background:rgba(20,6,10,.92);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+.lb.on{display:flex}
+.lb img{max-height:88vh;max-width:92vw;border-radius:12px;object-fit:contain}
+.lb button{position:absolute;background:#fff;color:var(--b);border:0;border-radius:50%;width:48px;height:48px;font:800 20px Montserrat;cursor:pointer}
+.lb .x{top:16px;right:16px}.lb .p{left:16px;top:50%}.lb .n{right:16px;top:50%}
+</style>
+<section class="view" id="v-noticia">
+ <div class="ph" style="padding-bottom:70px"><div class="wrap art"><a href="#noticias" style="font-weight:700;text-decoration:none">← Todas as notícias</a><h1 id="nTitle" style="font-size:clamp(34px,5vw,58px)"></h1><div class="meta" id="nMeta"></div></div></div>
+ <div class="wrap art" style="padding-bottom:80px">
+  <div class="cap"><img id="nCap" alt=""></div>
+  <div class="prose" id="nBody"></div>
+  <div class="gal" id="nGal"></div>
+  <div class="src" id="nSrc"></div>
+  <div style="margin-top:30px"><a class="btn" href="#noticias">← Voltar para notícias</a></div>
+ </div>
+</section>
+<div class="lb" id="lb" role="dialog" aria-label="Foto ampliada"><button class="x" aria-label="Fechar">✕</button><button class="p" aria-label="Foto anterior">‹</button><img alt=""><button class="n" aria-label="Próxima foto">›</button></div>
+
+<style>
+.evg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:980px){.evg{grid-template-columns:minmax(0,1fr)}}
+.ev{background:var(--rose);border-radius:26px;overflow:hidden;display:flex;flex-direction:column}
+.ev .lg{background:var(--b);color:#fff;aspect-ratio:4/3;display:grid;place-items:center;padding:28px;text-align:center}
+.ev .lg img{max-width:80%;max-height:80%;object-fit:contain}.ev .lg.ph-img{padding:0;aspect-ratio:1}.ev .lg.ph-img img{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;transition:transform .5s}.ev:hover .lg.ph-img img{transform:scale(1.04)}.ev .lg.ph-img{overflow:hidden}
+.ev .lg b{font:400 clamp(40px,4.4vw,56px)/1 Anton,sans-serif;text-transform:uppercase}
+.ev .lg small{display:block;margin-top:8px;font:700 12px Montserrat;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.ev .bd{padding:24px 24px 28px;display:flex;flex-direction:column;gap:10px}
+.ev h2{font-size:30px}
+.ev p{margin:0}
+.ev .when{font:700 12px Montserrat;letter-spacing:.08em;text-transform:uppercase;color:var(--b)}
+:root[data-theme=dark] .ev .when{color:#f3b9c2}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ev .when{color:#f3b9c2}}
+</style>
+<section class="view" id="v-eventos">
+ <div class="ph"><div class="wrap"><span class="tag">Eventos</span><h1>Eventos realizados pelo Clube Matense</h1><p>Além de formar atletas, o CMV organiza competições e encontros que movimentam o voleibol e a comunidade de Mata de São João.</p></div></div>
+ <div class="sec wrap" data-bloco="pagina-eventos">
+  <div class="evg">
+   <article class="ev"><div class="lg ph-img"><img src="img/ev-copa-2-julho.jpg" alt="Logomarca da Copa de Voleibol 2 de Julho" loading="lazy"></div><div class="bd"><h2>Copa 2 de Julho</h2><p>Em homenagem à data da Independência da Bahia, a Copa de Voleibol 2 de Julho reuniu equipes de voleibol em Mata de São João. O torneio é realizado pelo Clube Matense em parceria com o Instituto Fortius, com apoio da Prefeitura de Mata de São João.</p><p>A primeira edição aconteceu em 2026 e, a partir dela, a Copa entra no calendário anual do clube.</p></div></article>
+   <article class="ev"><div class="lg ph-img"><img src="img/ev-copa-matense.jpg" alt="Logomarca da Copa Matense de Voleibol" loading="lazy"></div><div class="bd"><h2>Copa Matense</h2><p>A Copa Matense de Voleibol chegou “pra ser a melhor”: jogos em Mata de São João, com realização do Clube Matense e do Instituto Fortius, patrocínio da Alvopetro e apoio da Prefeitura de Mata de São João.</p><p>Criada em 2025, a competição é anual e reúne equipes, atletas e torcida na cidade.</p></div></article>
+   <article class="ev"><div class="lg ph-img"><img src="img/ev-noite-cmv.jpg" alt="Logomarca da Noite CMV" loading="lazy"></div><div class="bd"><h2>Noite CMV</h2><p>Uma noite para relembrar os melhores momentos do ano. Na Noite CMV, o clube reúne atletas, famílias, comissão técnica, parceiros e comunidade na Casa da Cultura para celebrar, compartilhar histórias e reviver a temporada.</p><p>O evento mostra que o CMV também sabe planejar e produzir eventos fora das quadras.</p></div></article>
+  </div>
+ </div>
+</section>
+
+<style>
+.vlist{display:grid;gap:20px}
+.vlist .master{margin:0}
+.seal{display:grid;place-items:center;text-align:center;width:min(100%,300px);aspect-ratio:1;border-radius:50%;border:6px solid var(--b);color:var(--b);padding:24px}
+.seal b{font:400 clamp(48px,6vw,72px)/1 Anton,sans-serif;letter-spacing:.02em}
+.seal small{font:700 13px/1.35 Montserrat;letter-spacing:.06em;text-transform:uppercase}
+.vlist .slogo{min-height:260px}.vlist .slogo img{width:100%;max-width:520px;height:auto}.vlist .slogo.dark{background:var(--b)}.vlist .cmdca{display:grid;gap:12px;justify-items:center;color:#fff}.vlist .cmdca img{width:min(300px,62vw)}.vlist .cmdca small{font:600 12px/1 Montserrat,sans-serif;letter-spacing:.32em;text-transform:uppercase;border-top:1px solid rgba(255,255,255,.6);padding-top:10px;width:min(300px,62vw);text-align:center}.vlist .card{background:#fff;border-radius:18px;padding:clamp(14px,2vw,22px);display:grid;place-items:center}.vlist .slogo .card img{width:min(300px,60vw);max-width:100%}.vlist .wm{display:grid;gap:14px;text-align:center;font:400 clamp(64px,9vw,120px)/1 Anton,sans-serif;color:#fff;letter-spacing:.03em}.vlist .wm small{font:600 clamp(11px,1.1vw,13px)/1.5 Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.9}
+.vlist .slogo img{max-width:360px}
+.docs{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+</style>
+<section class="view" id="v-vinculos">
+ <div class="ph"><div class="wrap"><span class="tag">Vínculos</span><h1>Instituições às quais o clube é vinculado</h1></div></div>
+ <div class="sec wrap" data-bloco="pagina-vinculos">
+  <div class="vlist">
+   <div class="master">
+    <a class="slogo dark" href="https://www.cbclubes.org.br" target="_blank" rel="noopener" aria-label="Site do Comitê Brasileiro de Clubes"><img src="img/logo-cbc.png" alt="CBC – Comitê Brasileiro de Clubes" loading="lazy"></a>
+    <div>
+     <span class="badge">VINCULADO PRIMÁRIO · DESDE 10/06/2025</span>
+     <h2>Comitê Brasileiro de Clubes</h2>
+     <p>O CBC é a entidade nacional que reúne os clubes formadores de atletas do país e coordena o Programa de Formação de Atletas, voltado à excelência esportiva e ao alto rendimento. O Clube Matense de Voleibol está integrado ao CBC na categoria <strong>Vinculado Primário</strong> desde 10 de junho de 2025.</p>
+     <p>A vinculação é o primeiro passo dentro do Comitê: aproxima o clube das políticas nacionais de formação esportiva e abre caminho para, no futuro, acessar apoios a competições interclubes e projetos de formação de atletas.</p>
+    </div>
+   </div>
+   <div class="master">
+    <span class="slogo dark"><img src="img/logo-fbv.png" alt="Vôlei Bahia – Federação Baiana de Voleibol" loading="lazy"></span>
+    <div>
+     <span class="badge">CLUBE FILIADO</span>
+     <h2>Federação Baiana de Voleibol</h2>
+     <p>A FBV é a entidade que organiza, regula e promove o voleibol na Bahia. Como clube filiado, o CMV disputa as competições oficiais do estado e participa das decisões do voleibol baiano, com voz e voto nas assembleias dos clubes.</p>
+    </div>
+   </div>
+   <div class="master">
+    <span class="slogo dark"><span class="cmdca"><img src="img/logo-cmdca-branca.svg" alt="CMDCA – Conselho Municipal dos Direitos da Criança e do Adolescente de Mata de São João – BA" loading="lazy"><small>Mata de São João · Bahia</small></span></span>
+    <div>
+     <span class="badge">INSCRIÇÃO Nº 009/2025</span>
+     <h2>Conselho Municipal dos Direitos da Criança e do Adolescente</h2>
+     <p>O Clube Matense de Voleibol é registrado no CMDCA de Mata de São João, conselho responsável por zelar pelos direitos de crianças e adolescentes no município. A inscrição, deferida em reunião ordinária de 16 de dezembro de 2025, reconhece que o clube cumpre as exigências para desenvolver atividades com esse público.</p>
+     <p>Para nós, esse vínculo reforça a vertente social do CMV: usar o voleibol como ferramenta de proteção, educação e formação de cidadãos.</p>
+    </div>
+   </div>
+  </div>
+  <div class="docs"><a class="btn" href="https://drive.google.com/file/d/1f1r-C9cId3INbcnZ_BlypaS3tWoHOF3v/view" target="_blank" rel="noopener">Estatuto social do clube (PDF) ↗</a></div>
+ </div>
+</section>
+
+<style>
+.big{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 40px}
+.big div{background:var(--b);color:#fff;border-radius:22px;padding:26px 22px}
+.big strong{display:block;font:400 clamp(44px,5vw,64px)/1 Anton,sans-serif}
+.big span{font-weight:600}
+@media(max-width:760px){.big{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fam{margin-top:64px;display:grid;gap:28px}.famtx{max-width:760px}.famtx p+p{margin-top:12px}.famtx h2{margin:12px 0 14px;font-size:clamp(34px,4.4vw,50px)}.famg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.famg img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:22px}@media(max-width:700px){.famg{grid-template-columns:minmax(0,1fr)}}
+.mos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:44px}
+.mos img{border-radius:18px;aspect-ratio:3/4;object-fit:cover;width:100%}
+@media(max-width:700px){.mos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="view" id="v-beneficiados">
+ <div class="ph"><div class="wrap"><span class="tag">Beneficiados</span><h1>Mais de 1.000 vidas transformadas pelo voleibol</h1></div></div>
+ <div class="sec wrap" data-bloco="pagina-beneficiados">
+  <div class="big">
+   <div><strong>+1.000</strong><span>pessoas já passaram pelo clube</span></div>
+   <div><strong>~200</strong><span>atletas atendidos hoje, em média</span></div>
+   <div><strong>5 a 40+</strong><span>anos — sem restrição de idade</span></div>
+   <div><strong>100%</strong><span>gratuito para os atletas</span></div>
+  </div>
+  <div class="two">
+   <div class="pic"><img src="img/familia.jpg" alt="Atleta do clube com medalha, ao lado da família na arquibancada do ginásio"></div>
+   <div class="prose">
+    <p>Desde a fundação, mais de <strong>1.000 pessoas</strong> já passaram pelo Clube Matense de Voleibol. Hoje atendemos, em média, <strong>200 atletas</strong> nas categorias sub e open, sempre de forma totalmente gratuita.</p>
+    <p>Além da formação esportiva, praticamos o <strong>voleibol social</strong>: contribuímos para o desenvolvimento da comunidade e acolhemos também quem busca o esporte apenas como lazer, saúde e convivência.</p>
+    <p>Atendemos pessoas dos <strong>5 aos 40+ anos</strong>. Aqui não existe restrição de idade: existe lugar para todo mundo que quer jogar.</p>
+    <a class="btn" href="#contato">Quero jogar no clube →</a>
+   </div>
+  </div>
+  <div class="fam">
+   <div class="famtx"><span class="tag">Família CMV</span><h2>A família também faz parte do time</h2><p>Por trás de cada atleta tem uma mãe, um pai, uma avó ou um irmão que leva para o treino, torce na arquibancada e comemora cada medalha. Quando o esporte chega a uma criança, ele chega à família inteira, e é esse laço que faz o trabalho do clube ir além da quadra.</p><p>Por isso, o CMV firma um <strong>pacto com os pais e as famílias</strong>: acompanhamos de perto o <strong>boletim</strong> e a <strong>frequência escolar</strong> de cada atleta, porque a escola vem antes da quadra. E mantemos um canal aberto com os responsáveis, ouvindo o que eles têm a dizer sobre os treinos, a rotina e o desenvolvimento dos filhos. Clube, escola e família caminham juntos na formação de cada atleta e cidadão.</p></div>
+   <div class="famg">
+    <img src="img/familia-abraco.jpg" alt="Mãe beija a filha, atleta do clube, na arquibancada" loading="lazy">
+    <img src="img/familia-mae.jpg" alt="Mãe sorri entre as duas filhas, atletas do clube com medalhas" loading="lazy">
+    <img src="img/familia-meninas.jpg" alt="Três pequenas atletas do clube posam com o uniforme na quadra" loading="lazy">
+   </div>
+  </div>
+  <div class="mos">
+   <img src="img/base-dupla.jpg" alt="Dois atletas da base em quadra">
+   <img src="img/copa-2-julho.jpg" alt="Atletas comemorando com medalhas">
+   <img src="img/base-defesa.jpg" alt="Atleta em posição de defesa">
+   <img src="img/festa-ponto.jpg" alt="Atletas comemorando ponto">
+  </div>
+ </div>
+</section>
+
+<style>
+.org{display:flex;flex-direction:column;align-items:center;gap:0;padding:10px 0 20px}
+.lvl{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;position:relative}
+.pp{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:22px 26px;text-align:center;width:min(100%,320px)}
+.pp .av{width:72px;height:72px;border-radius:50%;margin:0 auto 12px;background:var(--b);color:#fff;display:grid;place-items:center;font:400 28px Anton,sans-serif}
+.pp b{display:block;font:800 12px Montserrat;letter-spacing:.1em;color:var(--b);margin-bottom:6px}
+:root[data-theme=dark] .pp b{color:#f3b9c2}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pp b{color:#f3b9c2}}
+.pp span{font-weight:700;font-size:16px}
+.pp.top{border-color:var(--b);background:var(--rose)}
+.ln{width:3px;height:34px;background:var(--b);border-radius:2px}
+.otabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:34px}
+</style>
+<section class="view" id="v-pessoas">
+ <div class="ph"><div class="wrap"><span class="tag">Pessoas</span><h1 id="oTitle">Presidência</h1></div></div>
+ <div class="sec wrap">
+  <div class="otabs"><a class="chip" href="#presidencia">Presidência</a><a class="chip" href="#diretoria">Diretoria</a><a class="chip" href="#comissao-tecnica">Comissão técnica</a></div>
+  <div class="org" id="org"></div>
+ </div>
+</section>
+
+<style>
+.ct2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,48px);align-items:start}
+@media(max-width:860px){.ct2{grid-template-columns:minmax(0,1fr)}}
+form.f{display:grid;gap:16px;background:var(--rose);border-radius:26px;padding:clamp(20px,4vw,36px)}
+.f label{display:grid;gap:6px;font-weight:700;font-size:14px}
+.f input,.f select,.f textarea{font:16px Montserrat;padding:13px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--b);outline:none}
+.f .r2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:600px){.f .r2{grid-template-columns:minmax(0,1fr)}}
+.ok{background:#e8f6ec;color:#17502a;border-radius:14px;padding:14px 16px;font-weight:600}
+.info{display:grid;gap:14px}
+.info a,.info div{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;text-decoration:none}
+.info svg{width:24px;height:24px;fill:var(--b);flex:none}
+.info small{display:block;color:var(--soft);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.info span{font-weight:700;overflow-wrap:anywhere}
+</style>
+<section class="view" id="v-contato">
+ <div class="ph"><div class="wrap"><span class="tag">Contato</span><h1>Fale com o Clube Matense</h1></div></div>
+ <div class="sec wrap ct2">
+  <form class="f" id="cform" novalidate>
+   <div class="r2"><label>Nome *<input name="nome" required autocomplete="name"></label><label>E-mail *<input name="email" type="email" required autocomplete="email"></label></div>
+   <div class="r2"><label>Telefone / WhatsApp<input name="tel" type="tel" autocomplete="tel"></label>
+   <label>Assunto<select name="assunto"><option>Quero jogar no clube</option><option>Patrocínio e parcerias</option><option>Imprensa</option><option>Outros</option></select></label></div>
+   <label>Mensagem *<textarea name="msg" rows="6" required></textarea></label>
+   <label class="hp" aria-hidden="true">Não preencha<input name="site" tabindex="-1" autocomplete="off"></label>
+   <div><button class="btn" type="submit">ENVIAR</button></div>
+   <div id="cmsg" aria-live="polite"></div>
+  </form>
+  <div class="info" data-bloco="contato-info">
+   <a href="mailto:clubecmv@gmail.com"><svg viewBox="0 0 24 24"><path d="M2 4h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2v.5l10 6.2 10-6.2V6H2zm20 2.8-10 6.2L2 8.8V18h20V8.8z"/></svg><p style="margin:0"><small>E-mail</small><span>clubecmv@gmail.com</span></p></a>
+   <a href="https://www.instagram.com/clubematensedevoleibol" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg><p style="margin:0"><small>Instagram</small><span>@clubematensedevoleibol</span></p></a>
+   <a href="https://www.tiktok.com/@clubematensedevoleibol" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M16.6 5.8a4.3 4.3 0 0 1-1-2.8h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.3-1.6z"/></svg><p style="margin:0"><small>TikTok</small><span>@clubematensedevoleibol</span></p></a>
+   <a href="https://www.youtube.com/@ClubeMatensedeVoleibol/featured" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg><p style="margin:0"><small>YouTube</small><span>@ClubeMatensedeVoleibol</span></p></a>
+   <div><svg viewBox="0 0 24 24"><path d="M12 0a8 8 0 0 0-8 8c0 6 8 16 8 16s8-10 8-16a8 8 0 0 0-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg><p style="margin:0"><small>Local de treino e sede</small><span>Ginásio Poliesportivo Edvaldo da Silva Rates — R. Luiz Antônio Garcez, s/n, Centro, Mata de São João – BA · 48280-000</span></p></div>
+  </div>
+ </div>
+</section>
+
+<!-- PAINEL -->
+<style>
+.pnl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start}
+@media(max-width:920px){.pnl{grid-template-columns:minmax(0,1fr)}}
+.plist{display:grid;gap:10px}
+.prow{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px}
+.prow img{width:64px;height:64px;border-radius:10px;object-fit:cover;flex:none;background:var(--rose)}
+.prow .t{flex:1}
+.prow .t b{display:block;font-size:14px;line-height:1.3}
+.prow .t small{color:var(--soft);font-size:12px}
+.prow button{background:none;border:2px solid var(--line);color:inherit;border-radius:10px;padding:8px 10px;font:700 12px Montserrat;cursor:pointer;min-height:40px}
+.prow button.del{color:#b3261e}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px}
+.thumbs span{position:relative}
+.thumbs img{width:76px;height:76px;border-radius:10px;object-fit:cover}
+.thumbs button{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;border:0;background:#b3261e;color:#fff;font-weight:800;cursor:pointer}
+.lock{max-width:640px;margin:0 auto;text-align:center}
+.chk{display:flex!important;grid-template-columns:none!important;align-items:center;gap:10px!important}
+.chk input{width:22px;height:22px}
+.warn{background:#fff4d6;color:#5b4200;border-radius:14px;padding:12px 14px;font-size:14px}
+.ptop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:26px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.pbt{display:flex;flex-wrap:wrap;gap:6px}
+.prow{flex-wrap:wrap}
+.mrow{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.mrow.nova{border-left:5px solid var(--b)}
+.mh{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}.mh small{color:var(--soft)}
+.mm{white-space:pre-line;margin:8px 0}.mc{margin:0 0 10px;font-size:14px;overflow-wrap:anywhere}
+.mrow button{background:none;border:2px solid var(--line);color:inherit;border-radius:10px;padding:8px 10px;font:700 12px Montserrat;cursor:pointer;min-height:40px}.mrow button.del{color:#b3261e}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+[hidden]{display:none!important}
+</style>
+<section class="view" id="v-painel">
+ <div class="ph"><div class="wrap"><span class="tag">Área do clube</span><h1>Painel de notícias</h1><p>Publique, edite ou esconda notícias com fotos, leia as mensagens do site e baixe cópias de segurança.</p></div></div>
+ <div class="sec wrap" id="pBox"><div class="lock"><p>Carregando…</p></div></div>
+</section>
+
+</main>
+
+<style>
+footer{background:var(--bd);color:#fff;padding:56px 0 28px}
+.fg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,.8fr);gap:36px}
+@media(max-width:860px){.fg{grid-template-columns:minmax(0,1fr)}}
+.fg img.l{height:86px;width:auto;margin-bottom:14px}
+.fg p{opacity:.9;margin:0}
+.fg h4{font:800 12px Montserrat;letter-spacing:.12em;margin:0 0 14px;opacity:.8}
+.fsp{display:flex;flex-wrap:wrap;gap:10px}
+.fsp span{background:#fff;border-radius:12px;padding:10px 14px;display:grid;place-items:center}
+.fsp img{height:30px;width:auto}.fsp .neo img{height:auto;width:min(300px,70vw)}
+.fl{display:grid;gap:6px}.fl a{text-decoration:none;opacity:.9}.fl a:hover{opacity:1;text-decoration:underline}
+.copy{border-top:1px solid rgba(255,255,255,.18);margin-top:36px;padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13px;opacity:.85}
+.copy a{opacity:.9}
+</style>
+<footer>
+ <div class="wrap">
+  <div class="fg">
+   <div><img class="l" src="img/logo-branca.png" alt="Logo do Clube Matense de Voleibol"><p data-bloco="rodape-texto">Nossa missão: formar atletas e cidadãos por meio do voleibol, como referência no Nordeste e no Brasil.</p><div class="soc" style="margin-top:18px">
+    <a href="https://www.youtube.com/@ClubeMatensedeVoleibol/featured" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+    <a href="https://www.instagram.com/clubematensedevoleibol" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg></a>
+    <a href="https://www.tiktok.com/@clubematensedevoleibol" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16.6 5.8a4.3 4.3 0 0 1-1-2.8h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.3-1.6z"/></svg></a>
+    <a href="mailto:clubecmv@gmail.com" aria-label="E-mail"><svg viewBox="0 0 24 24"><path d="M2 4h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 2v.5l10 6.2 10-6.2V6H2zm20 2.8-10 6.2L2 8.8V18h20V8.8z"/></svg></a>
+   </div></div>
+   <div><h4>PATROCÍNIO</h4><div class="fsp"><span><img src="img/alvopetro.png" alt="Alvopetro"></span><span class="neo"><img src="img/neo-fazatleta-bahia.png" alt="Neoenergia Coelba, FazAtleta e Governo da Bahia"></span></div></div>
+   <div><h4>NAVEGUE</h4><div class="fl"><a href="#quem-somos">Quem somos</a><a href="#patrocinios">Patrocínios</a><a href="#noticias">Notícias</a><a href="#beneficiados">Beneficiados</a><a href="#vinculos">Vínculos</a><a href="#eventos">Eventos</a><a href="#presidencia">Pessoas</a><a href="#contato">Contato</a><a href="https://drive.google.com/file/d/1f1r-C9cId3INbcnZ_BlypaS3tWoHOF3v/view" target="_blank" rel="noopener">Estatuto (PDF)</a><a href="#painel">Área do clube</a></div></div>
+  </div>
+  <div class="copy"><span>© Associação Clube Matense de Voleibol · CNPJ 57.894.534/0001-26<br>Ginásio Poliesportivo Edvaldo da Silva Rates · R. Luiz Antônio Garcez, s/n, Centro · Mata de São João – BA · 48280-000</span><span>clubecmv@gmail.com</span></div>
+ </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="vendor/purify.min.js"></script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const MESL=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const pd=s=>{const[y,m,d]=String(s||'').split('-').map(Number);return{y,m:(m||1)-1,d:d||1}};
+const longDate=s=>{const p=pd(s);return `${p.d} de ${MESL[p.m]} de ${p.y}`};
+const CATS=['Competições','Sub','Open','Social','Institucional'];
+const okUrl=u=>typeof u==='string'&&(u.startsWith('img/')||u.startsWith('https://'));
+
+/* ===== Conexão com o banco (Supabase) ===== */
+const CFG=window.CMV_CONFIG||{};
+const sb=(window.supabase&&CFG.url&&CFG.key&&!/COLE/.test(CFG.url+CFG.key))?window.supabase.createClient(CFG.url,CFG.key):null;
+let NEWS=[],newsState='loading';
+const all=()=>NEWS.filter(n=>!n.oculto&&n.titulo);
+const sortNews=a=>a.sort((x,y)=>String(y.data).localeCompare(String(x.data))||String(y.criado_em).localeCompare(String(x.criado_em)));
+async function loadNews(){
+ if(!sb){newsState='error';afterLoad();return}
+ const {data,error}=await sb.from('noticias').select('*');
+ if(error){newsState='error'}else{NEWS=sortNews(data||[]);newsState='ok'}
+ afterLoad();
+}
+function afterLoad(){
+ renderNews();
+ const h=decodeURIComponent(location.hash.slice(1));
+ if(h.startsWith('n-'))renderArticle(h.slice(2));
+ if(h==='painel'&&!editing)renderPanel();
+}
+
+const dateBadge=s=>{const p=pd(s);return `<span class="dt"><b>${p.d}</b>${MES[p.m]} ${p.y}</span>`};
+const img=(u,alt)=>okUrl(u)?`<img src="${esc(u)}" alt="${esc(alt)}" loading="lazy">`:'';
+const card=n=>`<a class="nc" href="#n-${esc(n.id)}"><div class="im">${img(n.capa,n.titulo)}${dateBadge(n.data)}</div><div class="bd"><span class="ct">${esc(n.cat)}</span><h3>${esc(n.titulo)}</h3><p>${esc(n.resumo)}</p></div></a>`;
+const stateMsg=()=>newsState==='loading'?'<div class="empty">Carregando notícias…</div>':newsState==='error'?'<div class="empty">Não foi possível carregar as notícias agora. Tente novamente em instantes.</div>':'';
+
+let filtro='Todas';
+function renderNews(){
+ const list=all();
+ $('#homeNews').innerHTML=newsState!=='ok'?stateMsg():(list.slice(0,3).map(card).join('')||'<div class="empty">Nenhuma notícia publicada ainda.</div>');
+ $('#chips').innerHTML=['Todas',...CATS].map(c=>`<button class="chip ${c===filtro?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+ if(newsState!=='ok'){$('#featBox').innerHTML='';$('#newsGrid').innerHTML=stateMsg();return}
+ const f=filtro==='Todas'?list:list.filter(n=>n.cat===filtro);
+ const top=filtro==='Todas'?f[0]:null,rest=top?f.slice(1):f;
+ $('#featBox').innerHTML=top?`<a class="feat" href="#n-${esc(top.id)}"><div class="im">${img(top.capa,top.titulo)}</div><div class="bd"><span class="tag">${esc(top.cat)} · ${esc(longDate(top.data))}</span><h2>${esc(top.titulo)}</h2><p>${esc(top.resumo)}</p><span class="btn w" style="align-self:start">LER MAIS →</span></div></a>`:'';
+ $('#newsGrid').innerHTML=rest.map(card).join('')||(top?'':'<div class="empty">Nenhuma notícia nesta categoria por enquanto.</div>');
+}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;filtro=b.dataset.c;renderNews()});
+$$('.cat[data-f]').forEach(a=>a.addEventListener('click',()=>{filtro=a.dataset.f}));
+
+let gal=[],gi=0;
+function renderArticle(id){
+ const n=all().find(x=>x.id===id);
+ if(!n){$('#nTitle').textContent=newsState==='loading'?'Carregando…':'Notícia não encontrada';$('#nMeta').textContent='';$('#nBody').innerHTML='';$('#nGal').innerHTML='';$('#nSrc').style.display='none';$('#nCap').removeAttribute('src');return}
+ document.title=n.titulo+' · Clube Matense de Voleibol';
+ $('#nTitle').textContent=n.titulo;
+ $('#nMeta').innerHTML=`<span>${esc(longDate(n.data))}</span><span>${esc(n.cat)}</span>`;
+ if(okUrl(n.capa)){$('#nCap').src=n.capa;$('#nCap').alt=n.titulo}else $('#nCap').removeAttribute('src');
+ $('#nBody').innerHTML=String(n.texto||'').split(/\n\s*\n/).map(p=>`<p>${esc(p.trim())}</p>`).join('');
+ const g=(n.galeria||[]).filter(okUrl);
+ gal=[n.capa,...g].filter(okUrl);
+ $('#nGal').innerHTML=g.map((u,i)=>`<button data-i="${i+1}" aria-label="Ampliar foto ${i+1}"><img src="${esc(u)}" alt="" loading="lazy"></button>`).join('');
+ $('#nSrc').textContent=n.fonte||'';$('#nSrc').style.display=n.fonte?'':'none';
+}
+const lb=$('#lb');
+const showLb=i=>{if(!gal.length)return;gi=(i+gal.length)%gal.length;$('img',lb).src=gal[gi];lb.classList.add('on')};
+$('#nGal').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showLb(+b.dataset.i)});
+$('#nCap').addEventListener('click',()=>showLb(0));
+$('.x',lb).onclick=()=>lb.classList.remove('on');$('.p',lb).onclick=()=>showLb(gi-1);$('.n',lb).onclick=()=>showLb(gi+1);
+lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('on')});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowLeft')showLb(gi-1);if(e.key==='ArrowRight')showLb(gi+1)});
+
+
+/* Patrocinadores na home */
+$('#spHome').innerHTML=[['https://alvopetro.com','img/alvopetro.png','Alvopetro','m'],['https://www.neoenergia.com','img/neo-fazatleta-bahia.png','Neoenergia Coelba, FazAtleta e Governo da Bahia','neo']].map(([h,s,a,c])=>`<a class="${c}" href="${h}" target="_blank" rel="noopener"><img src="${s}" alt="${a}"></a>`).join('');
+
+/* Organogramas */
+const ORG={
+ 'presidencia':['Presidência',[[['PRESIDENTE','Marinalva da Conceição']]]],
+ 'diretoria':['Diretoria',[[['DIRETORA','Amanda Gabriela da Conceição Xavier']],[['COORDENADOR ADMINISTRATIVO','Luis Henrique dos Santos Mendes']]]],
+ 'comissao-tecnica':['Comissão técnica',[[['COORDENADOR TÉCNICO','José Ribeiro da Silva Neto']],[['TÉCNICO NÍVEL 3','Gindson Nascimento Soares']]]]
+};
+const ini=n=>n.split(' ').filter(w=>w.length>2).slice(0,2).map(w=>w[0]).join('');
+function renderOrg(k){
+ const [t,lv]=ORG[k];$('#oTitle').textContent=t;
+ $$('.otabs .chip').forEach(c=>c.classList.toggle('on',c.getAttribute('href')==='#'+k));
+ $('#org').innerHTML=lv.map((row,i)=>(i?'<div class="ln"></div>':'')+`<div class="lvl">${row.map(([c,n])=>`<div class="pp ${i===0?'top':''}"><div class="av">${ini(n)}</div><b>${c}</b><span>${n}</span></div>`).join('')}</div>`).join('');
+}
+
+/* Roteamento */
+const VIEWS=['inicio','quem-somos','patrocinios','noticias','eventos','beneficiados','vinculos','contato','painel'];
+function route(){
+ let h=decodeURIComponent(location.hash.slice(1))||'inicio';
+ let v=h;
+ if(h.startsWith('n-')){v='noticia';renderArticle(h.slice(2))}
+ else if(ORG[h]){v='pessoas';renderOrg(h)}
+ else if(!VIEWS.includes(h)){v='inicio'}
+ if(v!=='noticia')document.title='Clube Matense de Voleibol';
+ if(v==='noticias')renderNews();
+ if(v==='painel')renderPanel();
+ $$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+ $$('nav.menu a.it').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+h||(v==='noticia'&&a.getAttribute('href')==='#noticias')));
+ closeMenu();
+ if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('nav.menu'))document.activeElement.blur();
+ window.scrollTo({top:0,behavior:'instant'});
+}
+window.addEventListener('hashchange',route);
+
+/* Menu mobile + submenus */
+const menu=$('#menu'),hb=$('#hb');
+function closeMenu(){menu.classList.remove('open');hb.setAttribute('aria-expanded','false');$$('nav.menu li.open').forEach(l=>{l.classList.remove('open');$('button',l)?.setAttribute('aria-expanded','false')})}
+hb.addEventListener('click',()=>{const o=menu.classList.toggle('open');hb.setAttribute('aria-expanded',o)});
+$$('nav.menu li.sub>button').forEach(b=>b.addEventListener('click',e=>{const li=b.parentElement;const o=!li.classList.contains('open');$$('nav.menu li.open').forEach(l=>l!==li&&l.classList.remove('open'));li.classList.toggle('open',o);b.setAttribute('aria-expanded',o);e.stopPropagation()}));
+document.addEventListener('click',e=>{if(!e.target.closest('nav.menu')&&!e.target.closest('#hb'))closeMenu()});
+
+
+
+/* Contato */
+$('#cform').addEventListener('submit',async e=>{
+ e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f));
+ const out=$('#cmsg'),btn=$('button[type=submit]',f);
+ if(d.site){out.innerHTML='<div class="ok">Mensagem enviada!</div>';f.reset();return}
+ if(!d.nome.trim()||!d.email.trim()||!d.msg.trim()||!/^\S+@\S+\.\S+$/.test(d.email)){out.innerHTML='<div class="warn">Preencha nome, um e-mail válido e a mensagem.</div>';return}
+ btn.disabled=true;out.innerHTML='<div class="warn">Enviando…</div>';
+ let ok=false;
+ if(sb){const {error}=await sb.from('mensagens').insert({nome:d.nome.trim().slice(0,120),email:d.email.trim().slice(0,160),tel:(d.tel||'').trim().slice(0,40),assunto:(d.assunto||'').slice(0,80),msg:d.msg.trim().slice(0,4000)});ok=!error}
+ btn.disabled=false;
+ if(ok){f.reset();out.innerHTML='<div class="ok">Mensagem enviada! Obrigado pelo contato — respondemos em breve.</div>'}
+ else out.innerHTML='<div class="warn">Não foi possível enviar agora. Tente de novo em instantes ou escreva para clubecmv@gmail.com.</div>';
+});
+
+/* ===== Painel ===== */
+let session=null,isAdmin=null,editing=null,draft=null,tab='noticias',MSGS=[],recovery=false,confirmDel=null;
+const slug=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50);
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const box=()=>$('#pBox');
+const note=(t,cls='warn')=>{const m=$('#pMsg');if(m)m.innerHTML=`<div class="${cls}">${t}</div>`};
+
+async function checkAdmin(){
+ if(!session){isAdmin=false;return}
+ const {data,error}=await sb.rpc('is_admin');isAdmin=!error&&data===true;
+}
+async function loadAdminNews(){const {data,error}=await sb.from('noticias').select('*');if(!error){NEWS=sortNews(data||[]);newsState='ok';renderNews()}}
+async function loadMsgs(){const {data,error}=await sb.from('mensagens').select('*').order('criado_em',{ascending:false});MSGS=error?[]:data||[]}
+
+function renderPanel(){
+ const b=box();if(!b)return;
+ if(!sb){b.innerHTML='<div class="lock"><h2 style="font-size:36px;margin-bottom:12px">Painel ainda não configurado</h2><p>Falta ligar o site ao banco de notícias (arquivo config.js).</p></div>';return}
+ if(recovery)return renderRecovery(b);
+ if(!session)return renderLogin(b);
+ if(isAdmin===null){b.innerHTML='<div class="lock"><p>Verificando acesso…</p></div>';return}
+ if(!isAdmin){b.innerHTML=`<div class="lock"><h2 style="font-size:36px;margin-bottom:12px">Sem permissão</h2><p>A conta ${esc(session.user.email)} não está autorizada a editar o site.</p><button class="btn" id="pOut">Sair</button></div>`;$('#pOut').onclick=logout;return}
+ const novas=MSGS.filter(m=>!m.lida).length;
+ b.innerHTML=`<div class="ptop"><span>Conectado como <b>${esc(session.user.email)}</b></span><div class="chips" style="margin:0">
+  <button class="chip ${tab==='noticias'?'on':''}" data-t="noticias">Notícias</button>
+  <button class="chip ${tab==='mensagens'?'on':''}" data-t="mensagens">Mensagens${novas?` (${novas} nova${novas>1?'s':''})`:''}</button>
+  <button class="chip ${tab==='backup'?'on':''}" data-t="backup">Backup</button>
+  <button class="chip" id="pOut">Sair</button></div></div><div id="pTab"></div>`;
+ $$('[data-t]',b).forEach(x=>x.onclick=()=>{tab=x.dataset.t;renderPanel()});
+ $('#pOut').onclick=logout;
+ ({noticias:tabNews,mensagens:tabMsgs,backup:tabBackup})[tab]($('#pTab'));
+}
+
+function renderLogin(b){
+ b.innerHTML=`<form class="f" id="lForm" style="max-width:460px;margin:0 auto">
+  <h2 style="font-size:32px">Entrar</h2>
+  <label>E-mail<input name="email" type="email" autocomplete="username" required></label>
+  <label>Senha<input name="senha" type="password" autocomplete="current-password" required></label>
+  <div id="pMsg" aria-live="polite"></div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><button class="btn" type="submit">Entrar</button><button class="chip" type="button" id="lForgot">Esqueci minha senha</button></div>
+ </form>`;
+ $('#lForm').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));note('Entrando…');
+  const {error}=await sb.auth.signInWithPassword({email:d.email.trim(),password:d.senha});
+  if(error)note('E-mail ou senha incorretos.')};
+ $('#lForgot').onclick=async()=>{const em=$('#lForm [name=email]').value.trim();if(!/^\S+@\S+\.\S+$/.test(em)){note('Digite seu e-mail no campo acima e clique de novo em "Esqueci minha senha".');return}
+  const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname+'#painel'});
+  note(error?'Não foi possível enviar agora. Tente em alguns minutos.':'Se esse e-mail tiver acesso, enviamos um link para criar uma nova senha. Confira também o spam.',error?'warn':'ok')};
+}
+function renderRecovery(b){
+ b.innerHTML=`<form class="f" id="rForm" style="max-width:460px;margin:0 auto"><h2 style="font-size:32px">Nova senha</h2>
+  <label>Nova senha (mínimo 8 caracteres)<input name="s1" type="password" autocomplete="new-password" minlength="8" required></label>
+  <label>Repita a nova senha<input name="s2" type="password" autocomplete="new-password" required></label>
+  <div id="pMsg" aria-live="polite"></div><button class="btn" type="submit">Salvar nova senha</button></form>`;
+ $('#rForm').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
+  if(d.s1.length<8){note('A senha precisa ter pelo menos 8 caracteres.');return}
+  if(d.s1!==d.s2){note('As duas senhas não são iguais.');return}
+  const {error}=await sb.auth.updateUser({password:d.s1});
+  if(error){note('Não foi possível salvar: '+esc(error.message));return}
+  recovery=false;renderPanel()};
+}
+async function logout(){await sb.auth.signOut();session=null;isAdmin=false;editing=null;draft=null;renderPanel();loadNews()}
+
+/* --- aba Notícias --- */
+function tabNews(t){
+ const list=NEWS;
+ if(!draft)draft={data:today(),cat:'Competições',titulo:'',resumo:'',texto:'',capa:'',galeria:[],fonte:''};
+ t.innerHTML=`<div class="pnl">
+  <div><div class="sh" style="margin-bottom:16px"><h2 style="font-size:32px">Notícias</h2><button class="btn" id="pNew">+ Nova notícia</button></div>
+   <div class="plist">${list.map(n=>`<div class="prow">${okUrl(n.capa)?`<img src="${esc(n.capa)}" alt="">`:'<img alt="">'}<div class="t"><b>${esc(n.titulo||'(sem título)')}</b><small>${esc(longDate(n.data))} · ${esc(n.cat)}${n.oculto?' · <strong>oculta</strong>':''}</small></div><div class="pbt"><button data-ed="${esc(n.id)}">Editar</button><button data-hd="${esc(n.id)}">${n.oculto?'Mostrar':'Ocultar'}</button><button data-del="${esc(n.id)}" class="del">${confirmDel===n.id?'Confirmar?':'Excluir'}</button></div></div>`).join('')||'<div class="empty">Nenhuma notícia ainda.</div>'}</div>
+  </div>
+  <form class="f" id="pForm">
+   <h2 style="font-size:30px">${editing?'Editar notícia':'Nova notícia'}</h2>
+   <label>Título *<input name="titulo" required maxlength="200" value="${esc(draft.titulo)}"></label>
+   <div class="r2"><label>Data<input name="data" type="date" value="${esc(draft.data)}"></label><label>Categoria<select name="cat">${CATS.map(c=>`<option ${c===draft.cat?'selected':''}>${c}</option>`).join('')}</select></label></div>
+   <label>Resumo (uma linha)<input name="resumo" maxlength="180" value="${esc(draft.resumo)}"></label>
+   <label>Texto da notícia<textarea name="texto" rows="10" placeholder="Deixe uma linha em branco entre os parágrafos.">${esc(draft.texto)}</textarea></label>
+   <label>Fonte / créditos (opcional)<input name="fonte" maxlength="200" value="${esc(draft.fonte||'')}"></label>
+   <label>Foto de capa *<input type="file" accept="image/*" id="fCapa"></label>
+   <div class="thumbs">${okUrl(draft.capa)?`<span><img src="${esc(draft.capa)}" alt="Capa"></span>`:''}</div>
+   <label>Galeria de fotos (pode escolher várias)<input type="file" accept="image/*" multiple id="fGal"></label>
+   <div class="thumbs">${(draft.galeria||[]).filter(okUrl).map((u,i)=>`<span><img src="${esc(u)}" alt=""><button type="button" data-rg="${i}" aria-label="Remover foto">×</button></span>`).join('')}</div>
+   <div id="pMsg" aria-live="polite"></div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit">${editing?'Salvar alterações':'Publicar notícia'}</button>${editing?'<button class="btn g" type="button" id="pCancel">Cancelar</button>':''}</div>
+  </form></div>`;
+ const form=$('#pForm');
+ const sync=()=>{const d=Object.fromEntries(new FormData(form));Object.assign(draft,{titulo:d.titulo,data:d.data,cat:d.cat,resumo:d.resumo,texto:d.texto,fonte:d.fonte})};
+ form.addEventListener('input',sync);
+ $('#pNew').onclick=()=>{editing=null;draft=null;renderPanel()};
+ $('#pCancel')&&($('#pCancel').onclick=()=>{editing=null;draft=null;renderPanel()});
+ $$('[data-ed]',t).forEach(b=>b.onclick=()=>{const n=list.find(x=>x.id===b.dataset.ed);editing=n.id;draft={...n,galeria:[...(n.galeria||[])]};renderPanel();window.scrollTo({top:0})});
+ $$('[data-hd]',t).forEach(b=>b.onclick=async()=>{const n=list.find(x=>x.id===b.dataset.hd);b.disabled=true;const {error}=await sb.from('noticias').update({oculto:!n.oculto,editado_em:new Date().toISOString()}).eq('id',n.id);if(error)note('Não foi possível salvar: '+esc(error.message));await loadAdminNews();renderPanel()});
+ $$('[data-del]',t).forEach(b=>b.onclick=async()=>{const id=b.dataset.del;if(confirmDel!==id){confirmDel=id;renderPanel();return}confirmDel=null;b.disabled=true;const {error}=await sb.from('noticias').delete().eq('id',id);if(error)note('Não foi possível excluir: '+esc(error.message));if(editing===id){editing=null;draft=null}await loadAdminNews();renderPanel()});
+ $$('[data-rg]',t).forEach(b=>b.onclick=()=>{sync();draft.galeria.splice(+b.dataset.rg,1);renderPanel()});
+ $('#fCapa').onchange=async e=>{const f=e.target.files[0];if(!f)return;sync();note('Enviando foto…');try{draft.capa=await upload(f);renderPanel()}catch(err){note('Não foi possível enviar a foto: '+esc(err.message||err))}};
+ $('#fGal').onchange=async e=>{const fs=[...e.target.files];if(!fs.length)return;sync();try{for(let i=0;i<fs.length;i++){note(`Enviando foto ${i+1} de ${fs.length}…`);draft.galeria.push(await upload(fs[i]))}renderPanel()}catch(err){note('Não foi possível enviar: '+esc(err.message||err))}};
+ form.onsubmit=async e=>{e.preventDefault();sync();
+  if(!draft.titulo.trim()){note('Escreva um título.');return}
+  if(!okUrl(draft.capa)){note('Escolha uma foto de capa.');return}
+  const row={titulo:draft.titulo.trim(),data:draft.data||today(),cat:draft.cat,resumo:(draft.resumo||'').trim(),texto:draft.texto||'',fonte:(draft.fonte||'').trim(),capa:draft.capa,galeria:(draft.galeria||[]).filter(okUrl),editado_em:new Date().toISOString()};
+  note('Salvando…');
+  const id=editing||(slug(row.titulo)+'-'+Date.now().toString(36));
+  const {error}=editing?await sb.from('noticias').update(row).eq('id',id):await sb.from('noticias').insert({...row,id});
+  if(error){note('Não foi possível salvar: '+esc(error.message));return}
+  editing=null;draft=null;await loadAdminNews();renderPanel();note(`Notícia salva! <a href="#n-${esc(id)}">Ver no site →</a>`,'ok')};
+}
+/* reduz a foto antes de enviar (economiza espaço) */
+async function upload(file){
+ if(!file.type.startsWith('image/'))throw new Error('o arquivo não é uma imagem');
+ let blob=file,ext=(file.name.split('.').pop()||'jpg').toLowerCase();
+ if(!/gif|svg/.test(file.type)){
+  const bmp=await createImageBitmap(file,{imageOrientation:'from-image'}).catch(()=>null);
+  if(bmp){const s=Math.min(1,1800/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+   blob=await new Promise(r=>c.toBlob(r,'image/jpeg',0.82));ext='jpg'}
+ }
+ const d=new Date(),path=`${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,'0')}/${Date.now().toString(36)}-${Math.random().toString(36).slice(2,8)}.${ext}`;
+ const {error}=await sb.storage.from('fotos').upload(path,blob,{contentType:blob.type||'image/jpeg',cacheControl:'31536000'});
+ if(error)throw error;
+ return sb.storage.from('fotos').getPublicUrl(path).data.publicUrl;
+}
+
+/* --- aba Mensagens --- */
+function tabMsgs(t){
+ t.innerHTML=`<div class="sh" style="margin-bottom:16px"><h2 style="font-size:32px">Mensagens do site</h2></div><div id="pMsg" aria-live="polite"></div>
+ <div class="plist">${MSGS.map(m=>`<div class="mrow ${m.lida?'':'nova'}"><div class="mh"><b>${esc(m.nome)}</b><small>${esc(new Date(m.criado_em).toLocaleString('pt-BR'))} · ${esc(m.assunto)}</small></div>
+  <p class="mm">${esc(m.msg)}</p><p class="mc"><a href="mailto:${esc(m.email)}">${esc(m.email)}</a>${m.tel?` · ${esc(m.tel)}`:''}</p>
+  <div class="pbt"><button data-lida="${m.id}">${m.lida?'Marcar como nova':'Marcar como lida'}</button><button class="del" data-mdel="${m.id}">${confirmDel==='m'+m.id?'Confirmar?':'Excluir'}</button></div></div>`).join('')||'<div class="empty">Nenhuma mensagem ainda.</div>'}</div>`;
+ $$('[data-lida]',t).forEach(b=>b.onclick=async()=>{const m=MSGS.find(x=>String(x.id)===b.dataset.lida);await sb.from('mensagens').update({lida:!m.lida}).eq('id',m.id);await loadMsgs();renderPanel()});
+ $$('[data-mdel]',t).forEach(b=>b.onclick=async()=>{const k='m'+b.dataset.mdel;if(confirmDel!==k){confirmDel=k;renderPanel();return}confirmDel=null;await sb.from('mensagens').delete().eq('id',b.dataset.mdel);await loadMsgs();renderPanel()});
+}
+
+/* --- aba Backup --- */
+function tabBackup(t){
+ t.innerHTML=`<div class="prose" style="max-width:720px"><h2 style="font-size:32px;margin-bottom:12px">Cópia de segurança</h2>
+ <p>Baixe de vez em quando uma cópia de todas as notícias e mensagens e guarde no Drive do clube. As fotos ficam guardadas no banco e também continuam no Drive de vocês.</p>
+ <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="bJson">Baixar cópia completa (.json)</button><button class="btn g" id="bCsv">Baixar notícias em planilha (.csv)</button></div><div id="pMsg" aria-live="polite" style="margin-top:14px"></div></div>`;
+ const dl=(name,txt,type)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)};
+ $('#bJson').onclick=async()=>{await loadAdminNews();await loadMsgs();dl(`backup-site-cmv-${today()}.json`,JSON.stringify({gerado_em:new Date().toISOString(),noticias:NEWS,mensagens:MSGS},null,2),'application/json');note('Cópia baixada. Guarde o arquivo no Drive do clube.','ok')};
+ $('#bCsv').onclick=async()=>{await loadAdminNews();const cols=['id','data','cat','titulo','resumo','texto','fonte','capa','galeria','oculto'];const q=v=>'"'+String(Array.isArray(v)?v.join(' | '):v??'').replace(/"/g,'""')+'"';
+  dl(`noticias-cmv-${today()}.csv`,'\ufeff'+[cols.join(';'),...NEWS.map(n=>cols.map(c=>q(n[c])).join(';'))].join('\n'),'text/csv');note('Planilha baixada.','ok')};
+}
+
+/* Inicialização */
+/* Textos do site guardados no banco (editáveis sem novo upload) */
+async function loadBlocos(){
+ if(!sb||!window.DOMPurify)return;
+ const {data,error}=await sb.from('site_blocos').select('id,html');
+ if(error||!data)return;
+ for(const b of data){
+  if(b.id==='organograma'){try{const o=JSON.parse(b.html);if(o&&typeof o==='object'){for(const k of Object.keys(ORG))if(o[k])ORG[k]=o[k];const h=location.hash.slice(1);if(ORG[h])renderOrg(h)}}catch(_){}continue}
+  const el=document.querySelector('[data-bloco="'+CSS.escape(b.id)+'"]');
+  if(!el)continue;
+  el.innerHTML=DOMPurify.sanitize(b.html,{FORBID_TAGS:['style','form','input','button','textarea','select','iframe'],FORBID_ATTR:['style']});
+  el.hidden=!b.html.trim();
+ }
+}
+route();renderNews();loadNews();loadBlocos();
+if(sb){
+ sb.auth.onAuthStateChange((ev,s)=>{
+  session=s;
+  if(ev==='PASSWORD_RECOVERY'){recovery=true;if(location.hash!=='#painel')location.hash='painel';renderPanel();return}
+  setTimeout(async()=>{
+   if(s){isAdmin=null;if(location.hash==='#painel')renderPanel();await checkAdmin();if(isAdmin){await loadAdminNews();await loadMsgs()}}
+   else{isAdmin=false}
+   if(location.hash==='#painel')renderPanel();
+  },0);
+ });
+}
+}
+
+</script>
+</body>
+</html>
